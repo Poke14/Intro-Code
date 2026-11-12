@@ -29,7 +29,6 @@ if command == "show":
     print(error_codes)
 elif command == "add":
     user_add=input("enter item to add")
-    error_codes.append(user_add)
     print(f"Added {user_add}")
 elif command == "remove":
     user_remove=input("Enter item to remove: ")
