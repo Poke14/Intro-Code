@@ -12,7 +12,7 @@ for i in points:
     t.goto(i)
     t.dot(21)
     t.pensize(4+n)
-t.penup
+t.penup()
 t.goto(184,70)
 t.pen()
 t.dot(21)
