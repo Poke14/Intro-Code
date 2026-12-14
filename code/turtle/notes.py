@@ -1,54 +1,64 @@
 import turtle
 heading=0
-import random
-ran_count=range(1,21)
-ran_limit=range(360,500)
-ran_add=range(1,15)
 count=1
 s = turtle.Screen()
 t = turtle.Turtle()
-# t.shape("arrow")
-# speed=1
-# t.penup()
-# while True:
-#     count+=1
-#     if count ==120:
-#         break
-#     speed+=2
-#     t.speed(speed)
-#     t.setheading(heading)
-#     t.forward(100+count)
-#     t.right(120+count)
-#     t.forward(80+count)
-#     t.goto(0, 0)
-#     heading+=6
-#     t.forward(80)
-#     t.pendown()
-# print(speed)
-# t.color("gold", "black")
-# t.begin_fill()
-# t.speed(50)
-# for i in range(2):
-#     t.left(150)
-#     t.forward(90)
-#     t.left(60)
-#     t.forward(90)
-# t.end_fill()
-#=========
-t.goto(0,0)
-t.dot(12)
-n=0
-for i in range(14):
-    circle=36+n
-    center=circle/-1
-    t.penup()
-    t.goto(0,center)
-    t.pendown()
-    t.pencolor("red")
-    t.circle(circle)
-    n+=6
+t.shape("arrow")
+colors=["black"]
+while True:
+    command=input("add or quit: ")
+    command.lower()
+    if command=="add":
+        user=input("enter color to add: ")
+        colors.append(user)
+    elif command=="quit":
+        break
+    else:
+        print("invalid")
+speed=1
+t.penup()
+circle_count=0
+while True:
+    s.bgcolor("gray")
+    ammount=int(input("how many times do you want it to run: "))
+    choice=input("line or circle:")
+    if choice=="line":
+        t.pencolor("black")
+        for i in range(ammount):
+            print(count)
+            t.pencolor(colors[i%len(colors)])
+            t.speed(speed)
+            t.setheading(heading)
+            t.forward(40+count)
+            t.right(123)
+            t.forward(40+speed)
+            t.goto(0, 0)
+            t.forward(40)
+            speed+=5
+            count+=1
+            speed+=2
+            heading+=6
+            t.pendown()
+    elif choice =="circle":
+        t.pencolor("white")
+        for i in range(ammount):
+            print(count)
+            if heading>=360:
+                circle_count+=20
+                heading=0
+            t.goto(0,0)
+            count+=1
+            t.speed(500)
+            t.pendown()
+            t.right(123)
+            heading+=6
+            t.setheading(heading)
+            t.circle(70+circle_count)
+    elif choice=="quit":
+        break
+    else:
+        print("invalid")
+    circle_count+=20
+    heading=0
 
-
-
- 
 turtle.done()

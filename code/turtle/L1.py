@@ -2,7 +2,7 @@ import turtle
 
 s = turtle.Screen()
 t = turtle.Turtle()
-s.bgcolor("light blue")
+s.bgcolor("red")
 t.pencolor("salmon")
 t.pensize(4)
 n=0
