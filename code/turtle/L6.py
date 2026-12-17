@@ -12,25 +12,24 @@ def up():
     t.setheading(90)
     t.forward(15)
     if t.ycor()>300:
-        t.penup()
-        t.goto(t.xcor(), -t.ycor())
-        t.pendown()
+        t.setheading(-90)
+        t.forward(20)
+
  
 def down():
     t.setheading(270)
     t.forward(15)
-    if t.ycor()>300:
-        t.penup()
-        t.goto(t.xcor(), -t.ycor())
-        t.pendown()
+    if t.ycor()>-300:
+        t.setheading(-270)
+        t.forward(20)
  
 def left():
     t.setheading(180)
     t.forward(15)
     if t.xcor()>300:
-        t.penup()
-        t.goto(-t.xcor(), t.ycor())
-        t.pendown()
+        t.setheading(0)
+        t.forward(20)
+
 def penup():
     t.penup()
 
@@ -41,9 +40,9 @@ def right():
     t.setheading(0)
     t.forward(15)
     if t.xcor()>300:
-        t.penup()
-        t.goto(-t.xcor(), t.ycor())
-        t.pendown()
+        t.setheading(180)
+        t.forward(20)
+
 
 def color1():
     t.color("tomato")
